@@ -4,7 +4,7 @@
 
 Edit selectable text, make scans searchable in English, Hindi and Urdu, convert Office documents and ask questions about a PDF on your PC.
 
-[Website](https://abhishek027aks.github.io/AKS-PDF-WORLD/) · [Download Windows setup](https://github.com/abhishek027aks/AKS-PDF-WORLD/releases/download/v1.1.0/AKS_PDF_WORLD_Setup.exe) · [Guide and limitations](GUIDE.md) · [Report a problem](https://github.com/abhishek027aks/AKS-PDF-WORLD/issues)
+[Website](https://abhishek027aks.github.io/AKS-PDF-WORLD/) · [Windows setup uploading](https://github.com/abhishek027aks/AKS-PDF-WORLD/releases) · [Guide and limitations](GUIDE.md) · [Report a problem](https://github.com/abhishek027aks/AKS-PDF-WORLD/issues)
 
 ![AKS PDF WORLD desktop](assets/desktop.png)
 
