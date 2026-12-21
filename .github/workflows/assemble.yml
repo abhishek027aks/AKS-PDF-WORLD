@@ -1,0 +1,37 @@
+name: Assemble Windows installer
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: assemble-pdf-world-110
+jobs:
+  assemble:
+    if: github.repository == 'abhishek027aks/AKS-PDF-WORLD' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Reassemble draft assets and verify the original SHA-256
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          gh api "$repo/releases/490923541" > stage.json
+          jq -e '.draft and .tag_name=="staging-110"' stage.json
+          gh api "$repo/releases/490905369" > release.json
+          jq -e '.draft and .tag_name=="v1.1.0"' release.json
+          installer=AKS_PDF_WORLD_Setup.exe
+          for i in $(seq 0 18); do
+            name=$(printf 'part-%03d' "$i")
+            id=$(jq -er --arg name "$name" '.assets[] | select(.name==$name and .state=="uploaded") | .id' stage.json)
+            sha=$(jq -er --arg name "$name" '.assets[] | select(.name==$name) | .digest' stage.json)
+            echo "Checking $name"
+            curl --fail --silent --show-error --location --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" "https://api.github.com/$repo/releases/assets/$id" -o chunk
+            echo "${sha#sha256:}  chunk" | sha256sum -c -
+            cat chunk >> "$installer"
+          done
+          test "$(stat -c %s "$installer")" = 954021417
+          sha=be3a7597244bee04bde2f3ad431ec5f324fa54c180d255089acdfe27b0757161
+          echo "$sha  $installer" | sha256sum -c -
+          curl --fail-with-body --silent --show-error -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/octet-stream" -X POST --data-binary "@$installer" "https://uploads.github.com/$repo/releases/490905369/assets?name=$installer" > asset.json
+          jq -e --arg hash "sha256:$sha" '.digest==$hash and .state=="uploaded"' asset.json
