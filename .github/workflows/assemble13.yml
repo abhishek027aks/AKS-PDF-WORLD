@@ -1,0 +1,68 @@
+name: Assemble verified 1.3 installer
+on:
+  workflow_dispatch:
+    inputs:
+      expected:
+        description: Local build SHA-256
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency: pdf-130
+jobs:
+  assemble:
+    if: github.repository == 'abhishek027aks/AKS-PDF-WORLD' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check transfer, assemble from published base, verify and stage
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ inputs.expected }}
+        run: |
+          set -euo pipefail
+          [[ "$SHA" =~ ^[0-9a-f]{64}$ ]]
+          repo="repos/$GITHUB_REPOSITORY"
+          gh api "$repo/releases/491294638" > stage.json
+          jq -e '.draft and .tag_name=="staging-130"' stage.json
+          gh api "$repo/releases/491294624" > release.json
+          jq -e '.draft and .tag_name=="v1.3.0"' release.json
+          installer=AKS_PDF_WORLD_Setup.exe
+          gh release download v1.1.0 --repo "$GITHUB_REPOSITORY" -p "$installer" -O base.bin
+          echo "be3a7597244bee04bde2f3ad431ec5f324fa54c180d255089acdfe27b0757161  base.bin" | sha256sum -c -
+          getFile(){
+            id=$(jq -er --arg name "$1" '.assets[] | select(.name==$name and .state=="uploaded") | .id' stage.json)
+            sha=$(jq -er --arg name "$1" '.assets[] | select(.name==$name) | .digest' stage.json)
+            curl --fail --silent --show-error --location --retry 4 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" "https://api.github.com/$repo/releases/assets/$id" -o "$2"
+            echo "${sha#sha256:}  $2" | sha256sum -c -
+          }
+          getFile transfer.json info.json
+          for name in $(jq -r '.assets[].name | select(test("^part-[0-9]{3}$"))' stage.json | sort); do
+            getFile "$name" chunk
+            cat chunk >> transfer.bin
+          done
+          python3 - <<'PY'
+          import json,hashlib,os
+          meta=json.load(open("info.json"))
+          assert meta["digest"]==os.environ["SHA"]
+          with open("transfer.bin","rb") as src,open("base.bin","rb") as base,open("AKS_PDF_WORLD_Setup.exe","wb") as dest:
+              assert hashlib.file_digest(src,"sha256").hexdigest()==meta["delta"]
+              src.seek(0)
+              assert sum(n for _,n in meta["ops"])==meta["length"]<1500000000
+              for offset,n in meta["ops"]:
+                  assert n>0 and offset>=-1
+                  if offset>=0:base.seek(offset)
+                  f=base if offset>=0 else src
+                  while n:
+                      block=f.read(min(n,1048576))
+                      assert block
+                      dest.write(block)
+                      n-=len(block)
+          PY
+          echo "$SHA  $installer" > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          for name in "$installer" SHA256SUMS.txt; do
+            if jq -e --arg name "$name" '.assets[]|select(.name==$name and .state=="uploaded")' release.json >/dev/null; then continue; fi
+            curl --fail-with-body --silent --show-error -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/octet-stream" -X POST --data-binary "@$name" "https://uploads.github.com/$repo/releases/491294624/assets?name=$name" > asset.json
+            jq -e --arg hash "sha256:$(sha256sum "$name"|cut -d' ' -f1)" '.digest==$hash and .state=="uploaded"' asset.json
+          done
