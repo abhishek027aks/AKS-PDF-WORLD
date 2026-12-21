@@ -1,0 +1,35 @@
+name: Sync Windows download
+on:
+  release:
+    types: [published, released]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: pdf-world-release
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.repository == 'abhishek027aks/AKS-PDF-WORLD'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: main
+      - name: Update download links after matching GitHub asset digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node --test .github/sync.test.mjs
+          node .github/sync.mjs
+          git add -- index.html README.md SHA256SUMS.txt
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update verified Windows download"
+            git push origin HEAD:main
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi

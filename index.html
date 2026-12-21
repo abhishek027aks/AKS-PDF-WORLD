@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="pdf-sha256" content="be3a7597244bee04bde2f3ad431ec5f324fa54c180d255089acdfe27b0757161">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AKS PDF WORLD — Offline PDF editor, OCR and AI for Windows</title>
+<meta name="description" content="Edit PDFs, convert Office files and recognize Hindi, Urdu and English text offline with AKS PDF WORLD for Windows.">
+<meta name="theme-color" content="#060f1b">
+<meta property="og:title" content="AKS PDF WORLD">
+<meta property="og:description" content="Edit, scan and convert PDFs offline on Windows 10 and 11.">
+<meta property="og:image" content="https://abhishek027aks.github.io/AKS-PDF-WORLD/assets/desktop.png">
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body id="home">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 1h10v10H1zm12 0h10v10H13zM1 13h10v10H1zm12 0h10v10H13z"/></symbol>
+<symbol id="speed" viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0M12 14l5-6M4 8l2 1m6-6v3m7 7h2"/><circle cx="12" cy="14" r="2"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3 6v5q1 8 9 11 8-3 9-11V6zM8 12l3 3 5-6"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+<a class="brand" href="#home"><img src="assets/logo.svg" width="44" height="44" alt="">AKS PDF WORLD</a>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Navigation menu"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+<nav id="nav"><a href="#features">Features</a><a href="#media">Quick guide</a><a href="#help">FAQ</a><a href="https://github.com/abhishek027aks/AKS-PDF-WORLD">GitHub ↗</a></nav>
+<a href="https://github.com/abhishek027aks/AKS-PDF-WORLD/releases/download/v1.1.0/AKS_PDF_WORLD_Setup.exe" class="btn small"><svg aria-hidden="true"><use href="#down"/></svg> Download</a>
+</div></header>
+<main>
+<section id="hero"><canvas aria-hidden="true"></canvas>
+<div class="wrap intro">
+<div class="pitch">
+<a class="release" href="https://github.com/abhishek027aks/AKS-PDF-WORLD/releases/tag/v1.1.0"><i></i> v1.1.0 preview <span>·</span> What's new <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<h1>Edit PDFs.<br><em>Work offline.</em></h1>
+<p>Correct text, turn scans into searchable PDFs and ask questions about your documents. Everything runs on your Windows PC.</p>
+<a href="https://github.com/abhishek027aks/AKS-PDF-WORLD/releases/download/v1.1.0/AKS_PDF_WORLD_Setup.exe" class="btn"><svg aria-hidden="true"><use href="#win"/></svg> Download for Windows <svg aria-hidden="true"><use href="#down"/></svg></a>
+<small>Windows 10 &amp; 11 &nbsp;·&nbsp; 64-bit &nbsp;·&nbsp; 910 MiB</small>
+</div>
+<div class="showcase">
+<button class="screen" aria-label="Enlarge AKS PDF WORLD screenshot"><img src="assets/desktop.png" alt="AKS PDF WORLD home screen and quick tools" width="1698" height="974" fetchpriority="high"><span><svg aria-hidden="true"><use href="#expand"/></svg></span></button>
+<div class="caption"><span>Professional AI Edition</span> <button id="zoom">View full screen <svg aria-hidden="true"><use href="#expand"/></svg></button></div>
+</div>
+</div></section>
+<div class="trust"><div class="wrap"><span>Offline OCR</span><span>Local AI</span><span>No account needed</span><span>Office conversion</span></div></div>
+<section class="wrap section" id="features">
+<div class="label">PDF tools</div><h2>From paper to editable text.</h2>
+<div class="highlights">
+<article><svg aria-hidden="true"><use href="#search"/></svg><h3>Read a scan</h3><p>Recognize printed English, Hindi and Urdu. Review uncertain words and keep the scanned page visible behind searchable text.</p></article>
+<article><svg aria-hidden="true"><use href="#edit"/></svg><h3>Edit a PDF</h3><p>Click a text box to correct a line, change its size or adjust its color. Reorder pages, fill forms and save a new copy.</p></article>
+<article><svg aria-hidden="true"><use href="#shield"/></svg><h3>Ask local AI</h3><p>Find dates, draft a summary or translate a passage. Check the suggested pages against the original before relying on an answer.</p></article>
+</div>
+<div class="guide"><h3>All features</h3><label><svg aria-hidden="true"><use href="#search"/></svg><input id="query" type="search" aria-label="Search features" placeholder="Search features, e.g. Hindi"></label></div>
+<p id="result" role="status"></p>
+<div id="list">
+<details><summary>Read and review</summary><ul><li>Open several PDFs in tabs, search, print and navigate bookmarks or the table of contents.</li><li>Compare pages visually or by text. Highlight, underline, draw and add sticky notes.</li></ul></details>
+<details><summary>Edit and organize</summary><ul><li>Edit detected text, add images, create blank PDFs and add page numbers, headers, footers or watermarks.</li><li>Merge, split, rotate, crop, reorder, insert, delete or extract pages. Run batch jobs, compress images, edit metadata or try to repair readable pages.</li></ul></details>
+<details><summary>OCR and scanned documents</summary><ul><li>Choose English, Hindi, Urdu or a mixed English mode. Orange boxes flag uncertain results.</li><li>Add a searchable text layer, export recognized text to Word or display corrections over the image. Check names and numbers manually.</li></ul></details>
+<details><summary>Office and image conversion</summary><ul><li>Convert Word, Excel, PowerPoint, JPG, PNG and text files into PDFs. Export pages as images, tables to Excel or slides to PowerPoint.</li><li>Complex layouts and missing fonts can change the result. Inspect converted files before sharing.</li></ul></details>
+<details><summary>AI assistant and translation</summary><ul><li>Ask questions, extract key information, translate text, rewrite paragraphs and generate quizzes with the bundled Qwen model.</li><li>Chat retrieves excerpts. AI answers can miss information or contain mistakes.</li></ul></details>
+<details><summary>Forms, signatures and protection</summary><ul><li>Create or fill basic form fields. Draw a signature or sign with a PKCS#12 certificate. Offline verification can report unknown trust.</li><li>Add password protection or unlock a document with permission. Editing can invalidate signatures.</li></ul></details>
+<details><summary>Workspace and accessibility</summary><ul><li>Choose English or Hindi navigation, dark mode, high contrast, reflow or read aloud. Enable local file history in Settings.</li><li>Share PDF copies and review notes using a shared or synced folder. Your sync provider manages access.</li></ul></details>
+</div></section>
+<section id="media"><div class="wrap section split">
+<div><div class="label">Quick guide</div><h2>Open a PDF.<br><em>Choose a task.</em></h2>
+<div class="formats" aria-label="Select a task"><button aria-pressed="true">Ask AI</button><button aria-pressed="false">Edit text</button><button aria-pressed="false">Scan</button><button aria-pressed="false">Save</button></div>
+<div aria-live="polite"><p id="tip">Select AI Assistant and ask a question about the open document. Follow the page references to check the answer.</p></div></div>
+<button class="screen" aria-label="Enlarge PDF editor screenshot"><img src="assets/editor.png" alt="PDF editor with page thumbnails, a sample report and AI Assistant"><span><svg aria-hidden="true"><use href="#expand"/></svg></span></button>
+</div></section>
+<section class="section wrap split" id="install"><div><div class="label">Windows 10 &amp; 11 · x64</div><h2>Install AKS PDF WORLD.</h2><a href="https://github.com/abhishek027aks/AKS-PDF-WORLD/releases/download/v1.1.0/AKS_PDF_WORLD_Setup.exe" class="btn"><svg aria-hidden="true"><use href="#down"/></svg> Download setup</a>
+<small>v1.1.0 preview &nbsp;·&nbsp; 910 MiB &nbsp;·&nbsp; <a href="https://github.com/abhishek027aks/AKS-PDF-WORLD/releases/tag/v1.1.0">Release notes ↗</a></small></div>
+<ol><li><b>Check the installer</b><p>Windows may show “Unknown publisher” because this preview has no Authenticode certificate. Run the command below in PowerShell from the download folder. Compare the result with the <a href="SHA256SUMS.txt">published SHA-256</a>. Stop if they differ.</p><code>Get-FileHash .\AKS_PDF_WORLD_Setup.exe -Algorithm SHA256</code></li>
+<li><b>Run setup</b><p>Close any open copies of AKS PDF WORLD. Allow about 1.7 GB for the app plus space for temporary files. This build was tested on Windows 11 x64.</p></li>
+<li><b>Open a sample</b><p>Choose a report from Recent files. Try Edit PDF, select a blue box and choose Apply edit. Press Ctrl+S to save a copy.</p></li></ol>
+</section>
+<section id="help" class="wrap section"><div class="label">Support</div><h2>Frequently asked questions</h2>
+<details><summary>Do I need Python, Node.js or Microsoft Office?</summary><p>No. The installer includes the runtime, Office conversion tools, OCR languages and local AI model. After download, you can install and work offline.</p></details>
+<details><summary>Why can’t I click text in a scanned PDF?</summary><p>A scan is an image. Choose OCR Scanner, select the language and click Scan page. Correct the result, then choose Show changed lines on page for visible edits or Add searchable text layer for search and copy. These edits leave the original image in the file and cannot safely hide confidential information.</p></details>
+<details><summary>Where do my files go?</summary><p>OCR and AI run locally. Remember files stores unencrypted copies on this computer. Files and comments you place in a shared folder can be read by others with access. <a href="PRIVACY.md">Privacy details</a></p></details>
+<details><summary>Is there a Hindi guide?</summary><p><a href="https://github.com/abhishek027aks/AKS-PDF-WORLD/blob/main/GUIDE.md">Read the Hinglish guide</a> for installation, editing, OCR and known limitations. For Hindi navigation, choose Settings → Language → हिन्दी.</p></details>
+<details><summary>How can I report a problem?</summary><p>Open a <a href="https://github.com/abhishek027aks/AKS-PDF-WORLD/issues/new">GitHub issue</a> with your Windows version and steps to reproduce it. Keep personal files and private information out of public reports.</p></details>
+</section></main>
+<footer><div class="wrap bar"><a class="brand" href="#home"><img src="assets/logo.svg" width="36" height="36" alt="">AKS Technologies</a><a href="https://github.com/abhishek027aks/AKS-PDF-WORLD/releases">Releases</a><a href="https://github.com/abhishek027aks/AKS-PDF-WORLD/blob/main/PRIVACY.md">Privacy</a><a href="https://github.com/abhishek027aks/AKS-PDF-WORLD/issues">Support ↗</a></div></footer><dialog aria-label="Application preview"><button aria-label="Close preview">×</button><img src="assets/desktop.png" alt="Application preview"></dialog></body></html>
